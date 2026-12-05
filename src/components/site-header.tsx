@@ -108,8 +108,8 @@ export function ArchiveHeader({
   archiveCount,
   archiveSizeLabel,
 }: ArchiveHeaderProps) {
-  const firstYear = years[years.length - 1]
-  const lastYear = years[0]
+  const firstYear = years[0]
+  const lastYear = years[years.length - 1]
 
   return (
     <header className="sticky top-0 z-30 border-b border-outline bg-inverse-surface">

@@ -15,7 +15,7 @@ export const AUDIO_BASE_URL = trimSlash(
     'https://pub-9fc0303dd65444a897479b3b292bf980.r2.dev',
 )
 export const ARCHIVE_DOWNLOAD_URL =
-  'https://mega.nz/folder/XhtR2QJC#KN8zDbkksupqPXarIeCSeQ'
+  'https://mega.nz/folder/Ph9CnLjY#F7gAII05kU5-MH8YAqA3bg'
 
 export const SITE = {
   name: 'La Segona Hora',
