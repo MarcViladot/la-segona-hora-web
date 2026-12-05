@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArchiveHeader } from '~/components/site-header'
 import { EpisodeCard } from '~/components/episode-card'
+import { ContinueListeningBanner } from '~/components/continue-listening-banner'
 import { SiteFooter } from '~/components/site-footer'
 import { Toast, type ToastState } from '~/components/toast'
 import { Icon } from '~/components/icon'
@@ -239,6 +240,9 @@ export function ArchivePage({
               className="h-40 w-40 rounded-md border border-outline object-cover"
             />
           </div>
+          <div className="col-span-12 border-t border-outline pt-gutter-md">
+            <ContinueListeningBanner variant="archive-hero" />
+          </div>
         </section>
 
         {/* Desktop selectors */}
@@ -311,33 +315,36 @@ export function ArchivePage({
         </section>
 
         {/* Mobile archive summary */}
-        <section className="flex items-center justify-between gap-gutter-sm rounded-md border border-outline bg-inverse-surface p-gutter-sm md:hidden">
-          <div className="flex min-w-0 items-center gap-gutter-sm">
-            <img
-              src={SITE.team}
-              alt=""
-              width={48}
-              height={48}
-              className="h-12 w-12 shrink-0 rounded border border-outline object-cover"
-            />
-            <div className="flex min-w-0 flex-col">
-              <span className="font-label text-label-sm text-inverse-primary">
-                Programa finalitzat · Fonoteca completa
-              </span>
-              <span className="font-mono text-mono-md text-inverse-on-surface tabular-nums">
-                {ARCHIVE.count} episodis · {formatSize(ARCHIVE.totalSize)}
-              </span>
+        <section className="flex flex-col gap-gutter-sm rounded-md border border-outline bg-inverse-surface p-gutter-sm md:hidden">
+          <div className="flex items-center justify-between gap-gutter-sm">
+            <div className="flex min-w-0 items-center gap-gutter-sm">
+              <img
+                src={SITE.team}
+                alt=""
+                width={48}
+                height={48}
+                className="h-12 w-12 shrink-0 rounded border border-outline object-cover"
+              />
+              <div className="flex min-w-0 flex-col">
+                <span className="font-label text-label-sm text-inverse-primary">
+                  Programa finalitzat · Fonoteca completa
+                </span>
+                <span className="font-mono text-mono-md text-inverse-on-surface tabular-nums">
+                  {ARCHIVE.count} episodis · {formatSize(ARCHIVE.totalSize)}
+                </span>
+              </div>
             </div>
+            <a
+              href={ARCHIVE_DOWNLOAD_URL}
+              className="inline-flex shrink-0 items-center gap-gutter-xs rounded-full border border-outline bg-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm text-inverse-on-surface transition-colors duration-state-change hover:border-primary-container hover:bg-primary-container"
+              aria-label="Descarregar tot l'arxiu a MEGA"
+              title="Obre l'arxiu complet a MEGA"
+            >
+              <Icon name="folder_zip" className="text-body-md" />
+              <span>Tot l&apos;arxiu</span>
+            </a>
           </div>
-          <a
-            href={ARCHIVE_DOWNLOAD_URL}
-            className="inline-flex shrink-0 items-center gap-gutter-xs rounded-full border border-outline bg-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm text-inverse-on-surface transition-colors duration-state-change hover:border-primary-container hover:bg-primary-container"
-            aria-label="Descarregar tot l'arxiu a MEGA"
-            title="Obre l'arxiu complet a MEGA"
-          >
-            <Icon name="folder_zip" className="text-body-md" />
-            <span>Tot l&apos;arxiu</span>
-          </a>
+          <ContinueListeningBanner variant="mobile-header" />
         </section>
 
         {/* Desktop batch bar */}

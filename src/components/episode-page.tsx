@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { EpisodeHeader } from '~/components/site-header'
+import { ContinueListeningBanner } from '~/components/continue-listening-banner'
 import { SiteFooter } from '~/components/site-footer'
 import {
   EpisodePlayerDesktop,
@@ -58,6 +59,8 @@ export function EpisodePage({ episode }: { episode: Episode }) {
       <EpisodeHeader episode={episode} />
 
       <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-gutter-lg px-gutter-md py-gutter-md pb-gutter-lg md:px-gutter-xl md:py-gutter-lg">
+        <ContinueListeningBanner />
+
         {/* Desktop hero */}
         <section className="hidden grid-cols-12 items-center gap-gutter-xl rounded-md border border-outline bg-inverse-surface p-gutter-xl text-inverse-on-surface md:grid">
           <div className="col-span-4">

@@ -19,6 +19,9 @@ export function EpisodeCard({
   const player = usePlayer()
   const isCurrent = player.isCurrent(episode.date)
   const isPlaying = isCurrent && player.isPlaying
+  const listeningProgress = player.progressByDate[episode.date]
+  const isCompleted = listeningProgress?.completed ?? false
+  const isStarted = !isCompleted && (listeningProgress?.position ?? 0) > 0
 
   return (
     <article className="flex items-center justify-between gap-gutter-sm rounded-md border border-outline bg-inverse-surface p-gutter-sm transition-colors duration-state-change ease-state-change hover:border-inverse-primary md:gap-gutter-lg md:p-gutter-md">
@@ -34,7 +37,7 @@ export function EpisodeCard({
         </label>
 
         <div className="flex min-w-0 flex-col gap-gutter-xs">
-          <div className="flex items-center gap-gutter-sm">
+          <div className="flex min-w-0 items-center gap-gutter-sm">
             <span className="hidden shrink-0 font-mono text-mono-md text-inverse-primary tabular-nums md:inline">
               {episodeShortDate(episode)}
             </span>
@@ -45,6 +48,18 @@ export function EpisodeCard({
             >
               <h3 className="truncate text-pretty">Programa Complet</h3>
             </Link>
+            {isCompleted ? (
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-outline bg-on-surface px-gutter-sm py-0.5 font-label text-label-sm text-inverse-primary">
+                <Icon name="check_circle" filled className="text-body-sm" />
+                Escoltat
+              </span>
+            ) : isStarted ? (
+              <span className="shrink-0 rounded-full border border-outline px-gutter-sm py-0.5 font-label text-label-sm text-inverse-primary">
+                En curs · {Math.round(
+                  ((listeningProgress?.position ?? 0) / (listeningProgress?.duration || episode.duration)) * 100,
+                )}%
+              </span>
+            ) : null}
           </div>
 
           <p className="hidden font-body text-body-sm text-inverse-on-surface/65 text-pretty md:block">
@@ -62,6 +77,23 @@ export function EpisodeCard({
         <span className="hidden font-mono text-mono-md text-inverse-primary tabular-nums md:inline">
           {episode.durationLabel} · {episode.sizeLabel}
         </span>
+        <button
+          type="button"
+          onClick={() => player.markEpisodeCompleted(episode.date, !isCompleted)}
+          aria-label={`${isCompleted ? 'Desmarcar com a escoltat' : 'Marcar com a escoltat'}: ${episodeShortDate(episode)}`}
+          title={isCompleted ? 'Desmarcar com a escoltat' : 'Marcar com a escoltat'}
+          className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-container md:h-10 md:w-10 ${
+            isCompleted
+              ? 'border-primary-container bg-primary-container text-on-primary hover:bg-primary'
+              : 'border-outline bg-on-surface text-inverse-on-surface hover:border-primary-container hover:bg-primary-container'
+          }`}
+        >
+          <Icon
+            name="check_circle"
+            filled={isCompleted}
+            className="text-title-md md:text-title-lg"
+          />
+        </button>
         <button
           type="button"
           onClick={() => player.playEpisode(episode)}
