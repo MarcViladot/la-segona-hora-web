@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /descarregar/
+
+Sitemap: https://lasegonahora.cat/sitemap.xml
