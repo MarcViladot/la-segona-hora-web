@@ -26,7 +26,7 @@ export const SITE = {
   locale: 'ca_ES',
   language: 'ca',
   twitter: 'https://x.com/MAViladot',
-  coffee: 'https://www.buymeacoffee.com',
+  coffee: 'https://www.buymeacoffee.com/marcviladot',
   author: 'Quim Morales',
   publisher: 'RAC1',
   ogImage: '/og-image.jpg',
