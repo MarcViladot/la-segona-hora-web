@@ -48,7 +48,7 @@ Cada pàgina es prerenderitza a HTML complet (inclosos els 451 episodis) per max
 ## Cloudflare R2
 
 1. Crea un bucket, per exemple `la-segona-hora-audio`.
-2. Connecta-hi un domini personalitzat per a producció o activa l'URL pública `r2.dev` per començar sense domini. Cloudflare limita `r2.dev` i no el recomana per a producció.
+2. Connecta el domini personalitzat `audio.lasegonahora.cat` per servir l'àudio en producció. Cloudflare limita `r2.dev` i no el recomana per a producció.
 3. Crea un **API token de R2** amb permisos d'escriptura sobre el bucket i omple `.env`:
 
 ```dotenv
@@ -56,7 +56,7 @@ R2_ACCOUNT_ID=...
 R2_ACCESS_KEY_ID=...
 R2_SECRET_ACCESS_KEY=...
 R2_BUCKET_NAME=la-segona-hora-audio
-VITE_AUDIO_BASE_URL=https://pub-9fc0303dd65444a897479b3b292bf980.r2.dev
+VITE_AUDIO_BASE_URL=https://audio.lasegonahora.cat
 ```
 
 4. Comprova què es pujarà i després puja:
@@ -74,12 +74,13 @@ Les claus de R2 repliquen l'estructura local: `2019/08-19/la-segona-hora-29-08-2
 npm run deploy
 ```
 
-`wrangler.jsonc` defineix el Worker. El build prerenderitza a `dist/client`; el Worker només serveix les pàgines estàtiques i la ruta de descàrrega. L'URL del lloc i la de l'àudio es fixen en temps de build mitjançant `VITE_SITE_URL` i `VITE_AUDIO_BASE_URL`.
+`wrangler.jsonc` defineix el Worker i les rutes proxied de `lasegonahora.cat` i `www.lasegonahora.cat`. El build prerenderitza a `dist/client`; el Worker només serveix les pàgines estàtiques i la ruta de descàrrega. L'URL del lloc i la de l'àudio es fixen en temps de build mitjançant `VITE_SITE_URL` i `VITE_AUDIO_BASE_URL`.
 
 Abans de publicar, revisa:
 
 - `VITE_SITE_URL` / `VITE_AUDIO_BASE_URL` al `.env` (es fixen en temps de build).
-- Domini personalitzat i DNS a Cloudflare.
+- Les rutes `lasegonahora.cat/*` i `www.lasegonahora.cat/*` necessiten registres DNS proxied a Cloudflare.
+- El domini `audio.lasegonahora.cat` ha d'estar connectat al bucket R2 `la-segona-hora-audio`.
 - Que `npm run data` s'hagi executat amb la carpeta `LOCAL_AUDIO_DIR` correcta si l'arxiu canvia.
 
 ## Notes

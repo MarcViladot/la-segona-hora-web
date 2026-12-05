@@ -180,8 +180,8 @@ export function ArchivePage({
     showToast(`Descarregant MP3 (${episode.sizeLabel})`, 'download')
   }
 
-  const oldest = EPISODES[EPISODES.length - 1]
-  const newest = EPISODES[0]
+  const oldest = EPISODES[0]
+  const newest = EPISODES[EPISODES.length - 1]
 
   return (
     <div className="flex min-h-screen flex-col bg-on-surface text-inverse-on-surface">
@@ -201,14 +201,14 @@ export function ArchivePage({
         <section className="hidden grid-cols-12 items-center gap-gutter-lg rounded-md border border-outline bg-inverse-surface p-gutter-lg md:grid">
           <div className="col-span-8 flex flex-col gap-gutter-sm">
             <h1 className="font-display text-display-lg text-inverse-on-surface text-balance">
-              Arxiu del programa
+              Arxiu complet de La Segona Hora
               <span className="sr-only"> · {heading} · La Segona Hora</span>
             </h1>
             <p className="max-w-prose font-body text-body-md text-inverse-on-surface/80 text-pretty">
-              Programes emesos entre {monthName(oldest.month)} de {oldest.year} i{' '}
-              {monthName(newest.month)} de {newest.year}. Tria ràpidament l&apos;any
-              i el mes per escoltar-los en línia o descarregar-los en MP3
-              individualment o per lots.
+              La Segona Hora és el programa de RAC1 amb Quim Morales. Aquí tens
+              els programes emesos entre {monthName(oldest.month)} de {oldest.year} i{' '}
+              {monthName(newest.month)} de {newest.year}: tria l&apos;any i el mes
+              per escoltar-los en línia o descarregar-los en MP3.
             </p>
             <div className="flex items-center gap-gutter-lg pt-gutter-xs">
               <div className="flex items-center gap-gutter-xs">
@@ -401,10 +401,10 @@ export function ArchivePage({
         <div className="flex flex-col gap-gutter-sm md:hidden">
           <section className="flex items-center justify-between gap-gutter-sm">
             <div className="flex min-w-0 flex-col">
-              <h2 className="truncate font-headline text-headline-md text-inverse-on-surface">
+              <h1 className="truncate font-headline text-headline-md text-inverse-on-surface">
                 {heading}
-                <span className="sr-only"> · Arxiu La Segona Hora</span>
-              </h2>
+                <span className="sr-only"> · Arxiu complet de La Segona Hora</span>
+              </h1>
               <span className="font-mono text-mono-sm whitespace-nowrap text-inverse-primary tabular-nums">
                 {visibleEpisodes.length} episodis · {formatSize(visibleSize)}
               </span>

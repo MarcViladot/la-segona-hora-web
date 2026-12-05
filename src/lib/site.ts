@@ -12,7 +12,7 @@ function trimSlash(value: string) {
 export const SITE_URL = trimSlash(env.VITE_SITE_URL || 'https://lasegonahora.cat')
 export const AUDIO_BASE_URL = trimSlash(
   env.VITE_AUDIO_BASE_URL ||
-    'https://pub-9fc0303dd65444a897479b3b292bf980.r2.dev',
+    'https://audio.lasegonahora.cat',
 )
 export const ARCHIVE_DOWNLOAD_URL =
   'https://mega.nz/folder/Ph9CnLjY#F7gAII05kU5-MH8YAqA3bg'
@@ -22,7 +22,7 @@ export const SITE = {
   fullName: 'La Segona Hora · Arxiu',
   tagline: "Fonoteca històrica de RAC1 amb Quim Morales",
   description:
-    "Arxiu complet de La Segona Hora, el programa de ràdio de Quim Morales a RAC1. Escolta i descarrega en MP3 tots els programes complets entre el 2011 i el 2019.",
+    "Arxiu de capítols i episodis complets de La Segona Hora, el programa de RAC1 amb Quim Morales (2011–2019). Escolta en línia i descarrega els programes en MP3.",
   locale: 'ca_ES',
   language: 'ca',
   twitter: 'https://x.com/MAViladot',

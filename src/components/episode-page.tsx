@@ -83,7 +83,7 @@ export function EpisodePage({ episode }: { episode: Episode }) {
                 </span>
               </div>
               <h1 className="font-display text-display-lg text-inverse-on-surface text-balance">
-                Programa Complet
+                Episodi de La Segona Hora
               </h1>
               <p className="font-body text-body-md text-inverse-on-surface/80 text-pretty">
                 {episode.description} Programa complet emès per RAC1.
@@ -107,9 +107,9 @@ export function EpisodePage({ episode }: { episode: Episode }) {
           </div>
 
           <div className="flex w-full flex-col gap-gutter-xs">
-            <h2 className="font-display text-display-lg-mobile text-inverse-on-surface text-balance">
-              Programa Complet
-            </h2>
+            <h1 className="font-display text-display-lg-mobile text-inverse-on-surface text-balance">
+              Episodi de La Segona Hora
+            </h1>
             <span className="font-mono text-mono-md text-inverse-primary tabular-nums">
               {episodeLongDate(episode)} · {episode.sizeLabel} · MP3
             </span>

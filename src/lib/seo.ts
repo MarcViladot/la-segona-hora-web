@@ -1,4 +1,4 @@
-import type { Episode } from '~/lib/archive'
+import { ARCHIVE, type Episode } from '~/lib/archive'
 import {
   episodeFullDate,
   episodeLongDate,
@@ -109,13 +109,13 @@ export function websiteJsonLd() {
 }
 
 export function episodeName(episode: Episode) {
-  return `Programa Complet · ${episodeLongDate(episode)}`
+  return `Episodi de La Segona Hora de RAC1 · ${episodeLongDate(episode)}`
 }
 
 export function episodeDescription(episode: Episode) {
-  return `Escolta i descarrega el programa complet de La Segona Hora del ${episodeLongDate(
+  return `Escolta en línia i descarrega en MP3 el programa complet de La Segona Hora de RAC1 amb Quim Morales, emès el ${episodeLongDate(
     episode,
-  )}, emès per RAC1 (${episode.durationLabel}, MP3 ${episode.bitrateLabel}, ${episode.sizeLabel}).`
+  )} (${episode.durationLabel}, ${episode.bitrateLabel}, ${episode.sizeLabel}).`
 }
 
 export function episodeJsonLd(episode: Episode, index: number) {
@@ -131,7 +131,7 @@ export function episodeJsonLd(episode: Episode, index: number) {
         '@type': 'PodcastEpisode',
         '@id': `${url}#episode`,
         url,
-        name: 'Programa Complet',
+        name: episodeName(episode),
         headline: episodeName(episode),
         description: episodeDescription(episode),
         datePublished: episode.date,
@@ -204,16 +204,16 @@ export function archiveHeadData({ kind, year, month, episodes }: ArchiveHeadOpti
       : `/arxiu/${year}`
 
   const title = isHome
-    ? 'La Segona Hora — Arxiu de programes complets (2011–2019)'
+    ? 'La Segona Hora de RAC1 | Arxiu d’episodis complets'
     : isMonth
-      ? `La Segona Hora — ${monthYearLabel(month, year)} — Programa Complet`
-      : `La Segona Hora ${year} — Tots els programes complets`
+      ? `La Segona Hora — ${monthYearLabel(month, year)} | Episodis complets`
+      : `Episodis de La Segona Hora de RAC1 — ${year}`
 
   const description = isHome
-    ? 'Escolta i descarrega els 451 programes complets de La Segona Hora, el programa de Quim Morales a RAC1 (2011–2019). Arxiu en MP3, sense registre.'
+    ? `Arxiu de capítols i episodis complets de La Segona Hora, el programa de RAC1 amb Quim Morales (2011–2019). Escolta els ${ARCHIVE.count} programes en línia o descarrega’ls en MP3, sense registre.`
     : isMonth
-      ? `Tots els programes complets de La Segona Hora de ${monthName(month)} de ${year} (${episodes.length} episodis). Escolta en línia o descarrega en MP3.`
-      : `Tots els programes complets de La Segona Hora de l'any ${year} (${episodes.length} episodis). Escolta en línia o descarrega en MP3.`
+      ? `Episodis i capítols complets de La Segona Hora de RAC1 de ${monthName(month)} de ${year} (${episodes.length}). Escolta en línia o descarrega en MP3.`
+      : `Episodis i capítols complets de La Segona Hora de RAC1 de l’any ${year} (${episodes.length}). Escolta en línia o descarrega en MP3.`
 
   const itemList = {
     '@type': 'ItemList',
@@ -293,7 +293,7 @@ export function archiveHeadData({ kind, year, month, episodes }: ArchiveHeadOpti
 }
 
 export function episodeHeadData(episode: Episode, index: number) {
-  const title = `${episodeName(episode)} | La Segona Hora`
+  const title = episodeName(episode)
   const description = episodeDescription(episode)
   const path = `/episodi/${episode.date}`
   const head = pageHead({

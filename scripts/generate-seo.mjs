@@ -43,7 +43,7 @@ const siteUrl = (
 const audioBaseUrl = (
   process.env.VITE_AUDIO_BASE_URL ||
   process.env.AUDIO_BASE_URL ||
-  'https://pub-9fc0303dd65444a897479b3b292bf980.r2.dev'
+  'https://audio.lasegonahora.cat'
 ).replace(/\/+$/, '')
 
 const catalogue = JSON.parse(
@@ -110,7 +110,7 @@ const episodeUrl = (episode) => `${siteUrl}/episodi/${episode.date}`
 const episodePageName = (episode) => {
   const name = monthName(episode.month)
   const preposition = /^[aeiou]/i.test(name) ? "d'" : 'de '
-  return `Programa Complet · ${episode.day} ${preposition}${name} del ${episode.year}`
+  return `Episodi de La Segona Hora de RAC1 · ${episode.day} ${preposition}${name} del ${episode.year}`
 }
 
 const MONTHS_CA = [
@@ -156,27 +156,15 @@ function pubDate(date) {
 const sitemapEntries = [
   {
     loc: `${siteUrl}/`,
-    lastmod: episodes.at(-1)?.date,
-    changefreq: 'monthly',
-    priority: '1.0',
   },
   ...sortedYears.map((year) => ({
     loc: `${siteUrl}/arxiu/${year.year}`,
-    lastmod: year.episodes.at(-1)?.date,
-    changefreq: 'yearly',
-    priority: '0.8',
   })),
   ...sortedMonths.map((month) => ({
     loc: `${siteUrl}/arxiu/${month.key}`,
-    lastmod: month.episodes.at(-1)?.date,
-    changefreq: 'yearly',
-    priority: '0.7',
   })),
   ...episodes.map((episode) => ({
     loc: episodeUrl(episode),
-    lastmod: episode.date,
-    changefreq: 'yearly',
-    priority: '0.6',
   })),
 ]
 
@@ -185,9 +173,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${sitemapEntries
   .map(
     (entry) => `  <url>
-    <loc>${xmlEscape(entry.loc)}</loc>${entry.lastmod ? `\n    <lastmod>${entry.lastmod}</lastmod>` : ''}
-    <changefreq>${entry.changefreq}</changefreq>
-    <priority>${entry.priority}</priority>
+    <loc>${xmlEscape(entry.loc)}</loc>
   </url>`,
   )
   .join('\n')}
