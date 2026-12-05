@@ -106,7 +106,7 @@ const encodeKey = (key) =>
     .join('/')
 
 const audioUrl = (episode) => `${audioBaseUrl}/${encodeKey(episode.audioKey)}`
-const episodeUrl = (episode) => `${siteUrl}/episodi/${episode.date}`
+const episodeUrl = (episode) => `${siteUrl}/episodi/${episode.date}/`
 const episodePageName = (episode) => {
   const name = monthName(episode.month)
   const preposition = /^[aeiou]/i.test(name) ? "d'" : 'de '
@@ -158,10 +158,10 @@ const sitemapEntries = [
     loc: `${siteUrl}/`,
   },
   ...sortedYears.map((year) => ({
-    loc: `${siteUrl}/arxiu/${year.year}`,
+    loc: `${siteUrl}/arxiu/${year.year}/`,
   })),
   ...sortedMonths.map((month) => ({
-    loc: `${siteUrl}/arxiu/${month.key}`,
+    loc: `${siteUrl}/arxiu/${month.key}/`,
   })),
   ...episodes.map((episode) => ({
     loc: episodeUrl(episode),

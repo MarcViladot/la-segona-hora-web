@@ -39,7 +39,10 @@ export const SITE = {
 
 export function absoluteUrl(path = '/') {
   const normalized = path.startsWith('/') ? path : `/${path}`
-  return `${SITE_URL}${normalized}`
+  const isFile = /\.[a-z\d]+$/i.test(normalized)
+  const canonicalPath =
+    normalized.endsWith('/') || isFile ? normalized : `${normalized}/`
+  return `${SITE_URL}${canonicalPath}`
 }
 
 export function audioUrl(audioKey: string) {
