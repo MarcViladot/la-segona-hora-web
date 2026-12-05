@@ -201,7 +201,7 @@ export function ArchivePage({
         <section className="hidden grid-cols-12 items-center gap-gutter-lg rounded-md border border-outline bg-inverse-surface p-gutter-lg md:grid">
           <div className="col-span-8 flex flex-col gap-gutter-sm">
             <h1 className="font-display text-display-lg text-inverse-on-surface text-balance">
-              Arxiu complet de La Segona Hora
+              Arxiu de programes de La Segona Hora
               <span className="sr-only"> · {heading} · La Segona Hora</span>
             </h1>
             <p className="max-w-prose font-body text-body-md text-inverse-on-surface/80 text-pretty">
@@ -403,7 +403,7 @@ export function ArchivePage({
             <div className="flex min-w-0 flex-col">
               <h1 className="truncate font-headline text-headline-md text-inverse-on-surface">
                 {heading}
-                <span className="sr-only"> · Arxiu complet de La Segona Hora</span>
+                <span className="sr-only"> · Arxiu de programes de La Segona Hora</span>
               </h1>
               <span className="font-mono text-mono-sm whitespace-nowrap text-inverse-primary tabular-nums">
                 {visibleEpisodes.length} episodis · {formatSize(visibleSize)}
